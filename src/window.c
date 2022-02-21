@@ -35,6 +35,7 @@ int main(void)
     if (!win)
         return 84;
     while (sfRenderWindow_isOpen(win)) {
+        sfRenderWindow_clear(win, sfBlack);
         while (sfRenderWindow_pollEvent(win, &event)) {
             analyse_events(win, event);
         }
