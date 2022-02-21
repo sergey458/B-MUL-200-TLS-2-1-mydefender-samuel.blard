@@ -18,7 +18,7 @@ sfRenderWindow *window(void)
     sfVideoMode mod = {1920, 1080, 32};
     sfRenderWindow *window;
 
-    window = sfRenderWindow_create(mod, "my_defender", sfResize | sfClose, NULL);
+    window = sfRenderWindow_create(mod, "Defender", sfResize | sfClose, NULL);
     sfRenderWindow_setFramerateLimit(window, 60);
     return window;
 }
