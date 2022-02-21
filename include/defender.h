@@ -26,5 +26,5 @@ typedef struct button_s {
     sfRectangleShape *rect;
 } button_t;
 
-void menu();
-int game()
+void menu(sfRenderWindow *win);
+int game();

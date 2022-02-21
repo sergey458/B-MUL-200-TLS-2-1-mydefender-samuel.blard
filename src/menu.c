@@ -13,7 +13,7 @@ void init_button(button_t *button, sfVector2f position, sfVector2f size)
     sfRectangleShape_create();
 }
 
-void menu()
+void menu(sfRenderWindow *win)
 {
     button_t *butt;
     sfVector2f pos;

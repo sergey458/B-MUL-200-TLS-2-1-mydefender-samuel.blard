@@ -40,6 +40,6 @@ int main(void)
             analyse_events(win, event);
         }
         sfRenderWindow_display(win);
-        game();
+        game(win);
     }
 }
