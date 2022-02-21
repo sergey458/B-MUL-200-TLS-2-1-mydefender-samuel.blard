@@ -31,7 +31,6 @@ int main(void)
 {
     sfRenderWindow *win = window();
     sfEvent event;
-    s1_t s1;
 
     if (!win)
         return 84;
@@ -40,6 +39,6 @@ int main(void)
             analyse_events(win, event);
         }
         sfRenderWindow_display(win);
-        game(s1);
+        game();
     }
 }
