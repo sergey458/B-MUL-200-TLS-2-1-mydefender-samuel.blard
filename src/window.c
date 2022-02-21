@@ -4,8 +4,12 @@
 ** File description:
 ** window
 */
-
+#include "../include/defender.h"
 #include <SFML/Graphics.h>
+#include <SFML/Audio.h>
+#include <SFML/Graphics/Export.h>
+#include <SFML/Window.h>
+#include <SFML/System.h>
 
 int analyse_events(sfRenderWindow *window, sfEvent event)
 {
@@ -27,6 +31,7 @@ int main(void)
 {
     sfRenderWindow *win = window();
     sfEvent event;
+    s1_t s1;
 
     if (!win)
         return 84;
@@ -35,5 +40,6 @@ int main(void)
             analyse_events(win, event);
         }
         sfRenderWindow_display(win);
+        game(s1);
     }
 }
