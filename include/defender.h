@@ -27,3 +27,4 @@ typedef struct button_s {
 } button_t;
 
 void menu();
+int game()
