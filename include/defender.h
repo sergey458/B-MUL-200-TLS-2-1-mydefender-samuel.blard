@@ -22,9 +22,24 @@ typedef struct entity {
         sfTime *time;
 } entity_t;
 
-typedef struct button_s {
-    sfRectangleShape *rect;
+typedef struct button {
+    sfSprite *sprite;
+    sfTexture *texture;
+    sfVector2f pos;
+    sfIntRect rect;
 } button_t;
 
-void menu(sfRenderWindow *win);
+typedef struct menu {
+    sfSoundBuffer *sfSoundBuffer;
+    sfSound *song;
+    button_t start_button;
+    button_t htp_button;
+    button_t exit_button;
+} menu_t;
+
+menu_t mainmenu(sfRenderWindow *win);
+char *will_it_start(sfRenderWindow *win);
+button_t startbtn(sfRenderWindow *win, char *path);
+char *will_it_exit(sfRenderWindow *win);
+button_t exitbtn(sfRenderWindow *win, char *path);
 int game();

@@ -8,16 +8,11 @@
 #include <SFML/Graphics.h>
 #include "../include/defender.h"
 
-void init_button(button_t *button, sfVector2f position, sfVector2f size)
+menu_t mainmenu(sfRenderWindow *win)
 {
-    sfRectangleShape_create();
-}
+    menu_t menu;
 
-void menu(sfRenderWindow *win)
-{
-    button_t *butt;
-    sfVector2f pos;
-    sfVector2f size;
-
-    init_button(butt, pos, size);
+    menu.start_button = startbtn(win, will_it_start(win));
+    menu.exit_button = exitbtn(win, will_it_exit(win));
+    return menu;
 }
