@@ -39,7 +39,7 @@ int main(void)
         while (sfRenderWindow_pollEvent(win, &event)) {
             analyse_events(win, event);
         }
-        sfRenderWindow_display(win);
         game(win);
+        sfRenderWindow_display(win);
     }
 }
