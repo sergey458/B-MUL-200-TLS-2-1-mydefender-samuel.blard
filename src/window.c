@@ -15,6 +15,13 @@ int analyse_events(sfRenderWindow *window, sfEvent event)
 {
     if (event.type == sfEvtClosed)
         sfRenderWindow_close(window);
+    if (is_exiting(window) == 1)
+        if (event.type == sfEvtMouseButtonPressed)
+            sfRenderWindow_close(window);
+    if (is_starting(window) == 1)
+        if (event.type == sfEvtMouseButtonPressed)
+            return 1;
+    return 0;
 }
 
 sfRenderWindow *window(void)
@@ -31,15 +38,21 @@ int main(void)
 {
     sfRenderWindow *win = window();
     sfEvent event;
+    int status = 0;
 
     if (!win)
         return 84;
     while (sfRenderWindow_isOpen(win)) {
         sfRenderWindow_clear(win, sfBlack);
         while (sfRenderWindow_pollEvent(win, &event)) {
-            analyse_events(win, event);
+            status = analyse_events(win, event);
         }
-        mainmenu(win);
+        if (status == 0)
+            mainmenu(win);
+        if (status == 1) {
+            game();
+        }
         sfRenderWindow_display(win);
     }
+    sfRenderWindow_destroy(win);
 }

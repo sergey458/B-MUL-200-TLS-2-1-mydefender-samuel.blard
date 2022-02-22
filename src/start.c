@@ -8,6 +8,18 @@
 #include <SFML/Graphics.h>
 #include "../include/defender.h"
 
+int is_starting(sfRenderWindow *win)
+{
+    sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(win);
+    
+    if (mouse_pos.x > 650 && mouse_pos.x < 1250 &&
+        mouse_pos.y > 300 && mouse_pos.y < 500) {
+            return 1;
+    } else {
+        return 0;
+    }
+}
+
 char *will_it_start(sfRenderWindow *win)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(win);
