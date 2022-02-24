@@ -40,8 +40,10 @@ typedef struct menu {
 menu_t mainmenu(sfRenderWindow *win);
 char *will_it_start(sfRenderWindow *win);
 button_t startbtn(sfRenderWindow *win, char *path);
+//button_t startbtn(sfRenderWindow *win, button_t p_btn, char *path);
 char *will_it_exit(sfRenderWindow *win);
 button_t exitbtn(sfRenderWindow *win, char *path);
 int is_starting(sfRenderWindow *win);
 int is_exiting(sfRenderWindow *win);
-int game();
+void menu_destroyer(menu_t menu);
+int game(sfRenderWindow *win);

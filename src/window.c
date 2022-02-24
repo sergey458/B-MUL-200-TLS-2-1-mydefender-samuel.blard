@@ -11,7 +11,7 @@
 #include <SFML/Window.h>
 #include <SFML/System.h>
 
-int analyse_events(sfRenderWindow *window, sfEvent event)
+int analyse_events(sfRenderWindow *window, sfEvent event, menu_t menu)
 {
     if (event.type == sfEvtClosed)
         sfRenderWindow_close(window);
@@ -19,8 +19,10 @@ int analyse_events(sfRenderWindow *window, sfEvent event)
         if (event.type == sfEvtMouseButtonPressed)
             sfRenderWindow_close(window);
     if (is_starting(window) == 1)
-        if (event.type == sfEvtMouseButtonPressed)
+        if (event.type == sfEvtMouseButtonPressed) {
+            menu_destroyer(menu);
             return 1;
+        }
     return 0;
 }
 
@@ -38,19 +40,23 @@ int main(void)
 {
     sfRenderWindow *win = window();
     sfEvent event;
+    menu_t menu;
     int status = 0;
+    int scene = 0;
 
     if (!win)
         return 84;
     while (sfRenderWindow_isOpen(win)) {
         sfRenderWindow_clear(win, sfBlack);
         while (sfRenderWindow_pollEvent(win, &event)) {
-            status = analyse_events(win, event);
+            status = analyse_events(win, event, menu);
+            if (status == 1)
+                scene = 1; 
         }
-        if (status == 0)
-            mainmenu(win);
-        if (status == 1) {
-            game();
+        if (scene == 0)
+            menu = mainmenu(win);
+        if (scene == 1) {
+            game(win);
         }
         sfRenderWindow_display(win);
     }

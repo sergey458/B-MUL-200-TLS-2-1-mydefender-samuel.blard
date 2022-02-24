@@ -26,5 +26,6 @@ void background(sfRenderWindow *win)
 int game(sfRenderWindow *win)
 {
     background(win);
+    
     return 0;
 }
