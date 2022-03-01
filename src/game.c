@@ -12,6 +12,16 @@
 #include <SFML/Window.h>
 #include <SFML/System.h>
 
+entity_t enemies(sfRenderWindow *win, sfVector2f pnj_pos)
+{
+    entity_t ghost;
+
+    ghost.texture = sfTexture_createFromFile("./objects/img/Fantome.png", NULL);
+    ghost.sprite = sfSprite_create();
+    sfSprite_setTexture(ghost.sprite, ghost.texture, sfFalse);
+    return ghost;
+}
+
 void background(sfRenderWindow *win)
 {
     entity_t bg;
@@ -23,9 +33,13 @@ void background(sfRenderWindow *win)
     sfRenderWindow_drawSprite(win, bg.sprite, NULL);
 }
 
-int game(sfRenderWindow *win)
+sfVector2f game(sfRenderWindow *win, sfVector2f pnj_pos)
 {
+    sfVector2f pos = pnj_pos;
+    entity_t ghost;
+
     background(win);
-    
-    return 0;
+    ghost = enemies(win, pos);
+    pos = timer(win, pos, ghost);
+    return pos;
 }

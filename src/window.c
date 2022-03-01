@@ -41,9 +41,11 @@ int main(void)
     sfRenderWindow *win = window();
     sfEvent event;
     menu_t menu;
+    sfVector2f pnj_pos;
     int status = 0;
     int scene = 0;
 
+    pnj_pos.x = pnj_pos.y = 500;
     if (!win)
         return 84;
     while (sfRenderWindow_isOpen(win)) {
@@ -51,12 +53,12 @@ int main(void)
         while (sfRenderWindow_pollEvent(win, &event)) {
             status = analyse_events(win, event, menu);
             if (status == 1)
-                scene = 1; 
+                scene = 1;
         }
         if (scene == 0)
             menu = mainmenu(win);
         if (scene == 1) {
-            game(win);
+            pnj_pos = game(win, pnj_pos);
         }
         sfRenderWindow_display(win);
     }
