@@ -19,23 +19,25 @@ void destroyer(scene_t scene)
         game_destroyer(scene.game);
 }
 
-int analyse_events(sfRenderWindow *window, sfEvent event, scene_t scene)
+scene_t analyse_events(sfRenderWindow *window, sfEvent event, scene_t sc)
 {
+    scene_t scene = sc;
+
     if (event.type == sfEvtClosed) {
         destroyer(scene);
         sfRenderWindow_close(window);
     }
     if (is_exiting(window, scene.menu) == 1)
         if (event.type == sfEvtMouseButtonPressed) {
-            menu_destroyer(scene.menu);
+            scene.menu.is_destroyed = menu_destroyer(scene.menu);
             sfRenderWindow_close(window);
         }
     if (is_starting(window, scene.menu) == 1)
         if (event.type == sfEvtMouseButtonPressed) {
-            menu_destroyer(scene.menu);
-            return 1;
+            scene.menu.is_destroyed = menu_destroyer(scene.menu);
+            scene.status = 1;
         }
-    return 0;
+    return scene;
 }
 
 sfRenderWindow *window(void)
@@ -59,7 +61,7 @@ int main(void)
     while (sfRenderWindow_isOpen(win)) {
         sfRenderWindow_clear(win, sfBlack);
         while (sfRenderWindow_pollEvent(win, &event)) {
-            scene.status = analyse_events(win, event, scene);
+            scene = analyse_events(win, event, scene);
             if (scene.status == 1)
                 scene.current = 1;
         }

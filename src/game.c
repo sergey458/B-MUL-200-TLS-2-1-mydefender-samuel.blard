@@ -12,7 +12,7 @@
 #include <SFML/Window.h>
 #include <SFML/System.h>
 
-int game_destroyer(game_t game) 
+int game_destroyer(game_t game)
 {
     sfMusic_destroy(game.music.music);
     sfSprite_destroy(game.ghost.sprite);
@@ -26,7 +26,7 @@ entity_t enemies()
 {
     entity_t ghost;
 
-    ghost.texture = sfTexture_createFromFile("./objects/img/Fantome.png", NULL);
+    ghost.texture = sfTexture_createFromFile("./objects/img/fantome.png", NULL);
     ghost.sprite = sfSprite_create();
     sfSprite_setTexture(ghost.sprite, ghost.texture, sfFalse);
     return ghost;

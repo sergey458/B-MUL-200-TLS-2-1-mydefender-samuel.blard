@@ -17,7 +17,7 @@ sound_t gen_sound(char *path)
     sfSoundBuffer *soundbuffer;
     sfSound *sound;
     sound_t s;
-        
+
     soundbuffer = sfSoundBuffer_createFromFile(path);
     sound = sfSound_create();
     sfSound_setBuffer(sound, soundbuffer);

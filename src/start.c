@@ -11,9 +11,9 @@
 int is_starting(sfRenderWindow *win, menu_t menu)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(win);
-    
-    if (!menu.start_button.sprite)
-        return 2;
+
+    if (menu.is_destroyed == 1)
+        return 0;
     if (mouse_pos.x > 650 && mouse_pos.x < 1250 &&
         mouse_pos.y > 300 && mouse_pos.y < 500) {
             return 1;
