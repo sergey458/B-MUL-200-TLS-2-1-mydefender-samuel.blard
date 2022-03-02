@@ -12,7 +12,17 @@
 #include <SFML/Window.h>
 #include <SFML/System.h>
 
-entity_t enemies(sfRenderWindow *win, sfVector2f pnj_pos)
+int game_destroyer(game_t game) 
+{
+    sfMusic_destroy(game.music.music);
+    sfSprite_destroy(game.ghost.sprite);
+    sfSprite_destroy(game.bg.sprite);
+    sfTexture_destroy(game.bg.texture);
+    sfTexture_destroy(game.ghost.texture);
+    return 1;
+}
+
+entity_t enemies()
 {
     entity_t ghost;
 
@@ -22,7 +32,7 @@ entity_t enemies(sfRenderWindow *win, sfVector2f pnj_pos)
     return ghost;
 }
 
-void background(sfRenderWindow *win)
+entity_t background(sfRenderWindow *win)
 {
     entity_t bg;
 
@@ -31,15 +41,19 @@ void background(sfRenderWindow *win)
     sfSprite_setTexture(bg.sprite, bg.texture, sfFalse);
     sfSprite_setScale(bg.sprite, (sfVector2f){1920.0/1280, 1080.0/720});
     sfRenderWindow_drawSprite(win, bg.sprite, NULL);
+    return bg;
 }
 
-sfVector2f game(sfRenderWindow *win, sfVector2f pnj_pos)
+game_t gameloop(sfRenderWindow *win, game_t gm)
 {
-    sfVector2f pos = pnj_pos;
-    entity_t ghost;
+    game_t game = gm;
 
-    background(win);
-    ghost = enemies(win, pos);
-    pos = timer(win, pos, ghost);
-    return pos;
+    game.bg = background(win);
+    if (game.music.status != 1) {
+        game.music = gen_music("./objects/music/game.ogg");
+        sfMusic_play(game.music.music);
+    }
+    game.ghost = enemies();
+    game.pos = timer(win, game.pos, game.ghost);
+    return game;
 }

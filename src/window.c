@@ -11,16 +11,28 @@
 #include <SFML/Window.h>
 #include <SFML/System.h>
 
-int analyse_events(sfRenderWindow *window, sfEvent event, menu_t menu)
+void destroyer(scene_t scene)
 {
-    if (event.type == sfEvtClosed)
+    if (scene.current == 0)
+        menu_destroyer(scene.menu);
+    else if (scene.current == 1)
+        game_destroyer(scene.game);
+}
+
+int analyse_events(sfRenderWindow *window, sfEvent event, scene_t scene)
+{
+    if (event.type == sfEvtClosed) {
+        destroyer(scene);
         sfRenderWindow_close(window);
-    if (is_exiting(window) == 1)
-        if (event.type == sfEvtMouseButtonPressed)
-            sfRenderWindow_close(window);
-    if (is_starting(window) == 1)
+    }
+    if (is_exiting(window, scene.menu) == 1)
         if (event.type == sfEvtMouseButtonPressed) {
-            menu_destroyer(menu);
+            menu_destroyer(scene.menu);
+            sfRenderWindow_close(window);
+        }
+    if (is_starting(window, scene.menu) == 1)
+        if (event.type == sfEvtMouseButtonPressed) {
+            menu_destroyer(scene.menu);
             return 1;
         }
     return 0;
@@ -40,25 +52,21 @@ int main(void)
 {
     sfRenderWindow *win = window();
     sfEvent event;
-    menu_t menu;
-    sfVector2f pnj_pos;
-    int status = 0;
-    int scene = 0;
+    scene_t scene;
 
-    pnj_pos.x = pnj_pos.y = 500;
-    if (!win)
-        return 84;
+    scene.current = 0;
+    scene.game.pos.x = scene.game.pos.y = 500;
     while (sfRenderWindow_isOpen(win)) {
         sfRenderWindow_clear(win, sfBlack);
         while (sfRenderWindow_pollEvent(win, &event)) {
-            status = analyse_events(win, event, menu);
-            if (status == 1)
-                scene = 1;
+            scene.status = analyse_events(win, event, scene);
+            if (scene.status == 1)
+                scene.current = 1;
         }
-        if (scene == 0)
-            menu = mainmenu(win);
-        if (scene == 1) {
-            pnj_pos = game(win, pnj_pos);
+        if (scene.current == 0)
+            scene.menu = mainmenu(win, scene.menu);
+        if (scene.current == 1) {
+            scene.game = gameloop(win, scene.game);
         }
         sfRenderWindow_display(win);
     }
