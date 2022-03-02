@@ -16,8 +16,29 @@ sfVector2f move(sfVector2f ghost_pos)
 {
     sfVector2f pos;
 
-    pos.x = ghost_pos.x + 1;
-    pos.y = ghost_pos.y + 1;
+    if (ghost_pos.y > 80 && ghost_pos.x == 415) {
+        pos.x = ghost_pos.x - 0;
+        pos.y = ghost_pos.y - 5;
+    } //else {
+        //pos.x = ghost_pos.x - 0;
+        //pos.y = ghost_pos.y - 0;
+    //}
+    if (ghost_pos.y == 80 && ghost_pos.x < 1400) {
+        pos.x = ghost_pos.x + 5;
+        pos.y = ghost_pos.y - 0;
+    }
+    if (ghost_pos.x == 1400 && ghost_pos.y < 470) {
+        pos.x = ghost_pos.x + 0;
+        pos.y = ghost_pos.y + 5;
+    }
+    if (ghost_pos.y == 470 && ghost_pos.x > 1000) {
+        pos.x = ghost_pos.x - 5;
+        pos.y = ghost_pos.y + 0;
+    }
+    //if (/*ghost_pos.x == 1000 &&*/ ghost_pos.y < 830) {
+    //    pos.x = ghost_pos.x - 0;
+    //    pos.y = ghost_pos.y + 5;
+    //}
     return pos;
 }
 

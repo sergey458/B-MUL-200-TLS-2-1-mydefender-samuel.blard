@@ -41,8 +41,6 @@ typedef struct music {
 } music_t;
 
 typedef struct menu {
-    sfSoundBuffer *sfSoundBuffer;
-    sfSound *song;
     button_t start_button;
     button_t htp_button;
     button_t exit_button;

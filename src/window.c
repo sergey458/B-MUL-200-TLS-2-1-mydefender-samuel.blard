@@ -57,7 +57,8 @@ int main(void)
     scene_t scene;
 
     scene.current = 0;
-    scene.game.pos.x = scene.game.pos.y = 500;
+    scene.game.pos.x = 415;
+    scene.game.pos.y = 1000;
     while (sfRenderWindow_isOpen(win)) {
         sfRenderWindow_clear(win, sfBlack);
         while (sfRenderWindow_pollEvent(win, &event)) {
@@ -70,6 +71,7 @@ int main(void)
         if (scene.current == 1) {
             scene.game = gameloop(win, scene.game);
         }
+        //scene.game = gameloop(win, scene.game);
         sfRenderWindow_display(win);
     }
     sfRenderWindow_destroy(win);

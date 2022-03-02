@@ -49,6 +49,7 @@ game_t gameloop(sfRenderWindow *win, game_t gm)
     game_t game = gm;
 
     game.bg = background(win);
+    
     if (game.music.status != 1) {
         game.music = gen_music("./objects/music/game.ogg");
         sfMusic_play(game.music.music);
