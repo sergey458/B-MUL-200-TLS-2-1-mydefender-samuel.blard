@@ -71,7 +71,6 @@ int main(void)
         if (scene.current == 1) {
             scene.game = gameloop(win, scene.game);
         }
-        //scene.game = gameloop(win, scene.game);
         sfRenderWindow_display(win);
     }
     sfRenderWindow_destroy(win);

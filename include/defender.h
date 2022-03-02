@@ -42,11 +42,15 @@ typedef struct music {
 
 typedef struct menu {
     button_t start_button;
+    button_t start_button_r;
     button_t htp_button;
     button_t exit_button;
+    button_t exit_button_r;
     sound_t sound;
     music_t music;
+    entity_t bg;
     int is_destroyed;
+    int status;
 } menu_t;
 
 typedef struct game {
@@ -55,6 +59,7 @@ typedef struct game {
     entity_t ghost;
     entity_t bg;
     int is_destroyed;
+    int status;
 } game_t;
 
 typedef struct scene {
@@ -65,16 +70,16 @@ typedef struct scene {
 } scene_t;
 
 menu_t mainmenu(sfRenderWindow *win, menu_t me);
-char *will_it_start(sfRenderWindow *win);
-button_t startbtn(sfRenderWindow *win, char *path);
-button_t startbtn(sfRenderWindow *win, char *path);
-char *will_it_exit(sfRenderWindow *win);
-button_t exitbtn(sfRenderWindow *win, char *path);
+void will_it_start(sfRenderWindow *win, menu_t menu);
+button_t startbtn(char *path);
+void will_it_exit(sfRenderWindow *win, menu_t menu);
+button_t exitbtn(char *path);
 int is_starting(sfRenderWindow *win, menu_t menu);
 int is_exiting(sfRenderWindow *win, menu_t menu);
 int menu_destroyer(menu_t menu);
 int game_destroyer(game_t game);
 sound_t gen_sound(char *path);
+entity_t background(sfRenderWindow *win, char *path, sfVector2f scale);
 music_t gen_music(char *path);
-sfVector2f timer(sfRenderWindow *win, sfVector2f pnj_pos, entity_t ghost);
+game_t timer(game_t gm);
 game_t gameloop(sfRenderWindow *win, game_t gm);

@@ -42,18 +42,15 @@ sfVector2f move(sfVector2f ghost_pos)
     return pos;
 }
 
-sfVector2f timer(sfRenderWindow *win, sfVector2f pnj_pos, entity_t ghost)
+game_t timer(game_t gm)
 {
-    entity_t chrono;
-    sfVector2f pos = pnj_pos;
+    game_t game = gm;
     float seconds = 0;
 
-    seconds = sfClock_getElapsedTime(chrono.clock).microseconds / 1000000.0;
-    if (seconds > 0.1) {
-        pos = move(pos);
-        sfSprite_setPosition(ghost.sprite, pos);
-        sfClock_restart(chrono.clock);
+    seconds = sfClock_getElapsedTime(game.ghost.clock).microseconds / 1000000.0;
+    if (seconds > 0.01) {
+        game.pos = move(game.pos);
+        sfClock_restart(game.ghost.clock);
     }
-    sfRenderWindow_drawSprite(win, ghost.sprite, NULL);
-    return pos;
+    return game;
 }

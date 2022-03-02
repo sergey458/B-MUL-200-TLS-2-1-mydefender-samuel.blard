@@ -14,11 +14,18 @@
 
 int game_destroyer(game_t game)
 {
-    sfMusic_destroy(game.music.music);
-    sfSprite_destroy(game.ghost.sprite);
-    sfSprite_destroy(game.bg.sprite);
-    sfTexture_destroy(game.bg.texture);
-    sfTexture_destroy(game.ghost.texture);
+    if (game.music.music)
+        sfMusic_destroy(game.music.music);
+    if (game.bg.texture)
+        sfTexture_destroy(game.bg.texture);
+    if (game.ghost.texture)
+        sfTexture_destroy(game.ghost.texture);
+    if (game.ghost.sprite)
+        sfSprite_destroy(game.ghost.sprite);
+    if (game.bg.sprite)
+        sfSprite_destroy(game.bg.sprite);
+    if (game.ghost.clock)
+        sfClock_destroy(game.ghost.clock);
     return 1;
 }
 
@@ -32,29 +39,23 @@ entity_t enemies()
     return ghost;
 }
 
-entity_t background(sfRenderWindow *win)
-{
-    entity_t bg;
-
-    bg.sprite = sfSprite_create();
-    bg.texture = sfTexture_createFromFile("objects/img/map1.png", NULL);
-    sfSprite_setTexture(bg.sprite, bg.texture, sfFalse);
-    sfSprite_setScale(bg.sprite, (sfVector2f){1920.0/1280, 1080.0/720});
-    sfRenderWindow_drawSprite(win, bg.sprite, NULL);
-    return bg;
-}
-
 game_t gameloop(sfRenderWindow *win, game_t gm)
 {
     game_t game = gm;
-
-    game.bg = background(win);
-    
-    if (game.music.status != 1) {
-        game.music = gen_music("./objects/music/game.ogg");
-        sfMusic_play(game.music.music);
+        
+    if (game.status != 1){
+        game.bg = background(win, "objects/img/map1.png", (sfVector2f){1920.0/1280, 1080.0/720});
+        if (game.music.status != 1) {
+            game.music = gen_music("./objects/music/game.ogg");
+            sfMusic_play(game.music.music);
+        }
+        game.ghost = enemies();
+        game.ghost.clock = sfClock_create();
+        game.status = 1;
     }
-    game.ghost = enemies();
-    game.pos = timer(win, game.pos, game.ghost);
+    game = timer(game);
+    sfSprite_setPosition(game.ghost.sprite, game.pos);
+    sfRenderWindow_drawSprite(win, game.bg.sprite, NULL);
+    sfRenderWindow_drawSprite(win, game.ghost.sprite, NULL);
     return game;
 }
