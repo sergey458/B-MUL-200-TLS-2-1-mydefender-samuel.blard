@@ -14,8 +14,6 @@ int menu_destroyer(menu_t menu)
     sfTexture_destroy(menu.start_button.texture);
     sfSprite_destroy(menu.exit_button.sprite);
     sfTexture_destroy(menu.exit_button.texture);
-    sfSound_destroy(menu.sound.music);
-    sfSoundBuffer_destroy(menu.sound.soundbuffer);
     sfMusic_destroy(menu.music.music);
     return 1;
 }
