@@ -39,18 +39,27 @@ entity_t enemies()
     return ghost;
 }
 
+game_t gen_game(sfRenderWindow *win, game_t gm)
+{
+    game_t game = gm;
+    
+    game.bg = background(win, "objects/img/map1.png", (sfVector2f){1920.0/1280, 1080.0/720});
+    if (game.music.status != 1) {
+        game.music = gen_music("./objects/music/game.ogg");
+        sfMusic_setVolume(game.music.music, 25.0);
+        sfMusic_play(game.music.music);
+    }
+    game.ghost = enemies();
+    game.ghost.clock = sfClock_create();
+    return game;
+}
+
 game_t gameloop(sfRenderWindow *win, game_t gm)
 {
     game_t game = gm;
         
     if (game.status != 1){
-        game.bg = background(win, "objects/img/map1.png", (sfVector2f){1920.0/1280, 1080.0/720});
-        if (game.music.status != 1) {
-            game.music = gen_music("./objects/music/game.ogg");
-            sfMusic_play(game.music.music);
-        }
-        game.ghost = enemies();
-        game.ghost.clock = sfClock_create();
+        game = gen_game(win, game);
         game.status = 1;
     }
     game = timer(game);
