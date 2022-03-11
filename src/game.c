@@ -54,7 +54,7 @@ game_t gen_game(sfRenderWindow *win, game_t gm)
     return game;
 }
 
-game_t gameloop(sfRenderWindow *win, game_t gm)
+game_t gameloop(sfRenderWindow *win, game_t gm, int *lock)
 {
     game_t game = gm;
         
@@ -62,7 +62,7 @@ game_t gameloop(sfRenderWindow *win, game_t gm)
         game = gen_game(win, game);
         game.status = 1;
     }
-    game = timer(game);
+    game = timer(game, lock);
     sfSprite_setPosition(game.ghost.sprite, game.pos);
     sfRenderWindow_drawSprite(win, game.bg.sprite, NULL);
     sfRenderWindow_drawSprite(win, game.ghost.sprite, NULL);

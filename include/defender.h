@@ -81,5 +81,5 @@ int game_destroyer(game_t game);
 sound_t gen_sound(char *path);
 entity_t background(sfRenderWindow *win, char *path, sfVector2f scale);
 music_t gen_music(char *path);
-game_t timer(game_t gm);
-game_t gameloop(sfRenderWindow *win, game_t gm);
+game_t timer(game_t gm, int *lock);
+game_t gameloop(sfRenderWindow *win, game_t gm, int *lock);

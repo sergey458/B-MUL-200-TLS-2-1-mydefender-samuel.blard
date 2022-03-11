@@ -55,6 +55,7 @@ int main(void)
     sfRenderWindow *win = window();
     sfEvent event;
     scene_t scene;
+    int lock[] = {0};
 
     scene.current = 0;
     scene.game.pos.x = 415;
@@ -69,7 +70,7 @@ int main(void)
         if (scene.current == 0)
             scene.menu = mainmenu(win, scene.menu);
         if (scene.current == 1) {
-            scene.game = gameloop(win, scene.game);
+            scene.game = gameloop(win, scene.game, lock);
         }
         sfRenderWindow_display(win);
     }
