@@ -67,8 +67,6 @@ typedef struct game {
     entity_t tower_loc8;
     entity_t tower_loc9;
     entity_t tower_loc10;
-    entity_t tower_loc11;
-    entity_t tower_loc12;
     entity_t bg;
     int is_destroyed;
     int status;
