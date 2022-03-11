@@ -26,6 +26,26 @@ int game_destroyer(game_t game)
         sfSprite_destroy(game.bg.sprite);
     if (game.ghost.clock)
         sfClock_destroy(game.ghost.clock);
+    if (game.tower_loc1.texture)
+        sfTexture_destroy(game.tower_loc1.texture);
+    if (game.tower_loc1.sprite)
+        sfSprite_destroy(game.tower_loc1.sprite);
+    if (game.tower_loc2.texture)
+        sfTexture_destroy(game.tower_loc2.texture);
+    if (game.tower_loc2.sprite)
+        sfSprite_destroy(game.tower_loc2.sprite);
+    if (game.tower_loc3.texture)
+        sfTexture_destroy(game.tower_loc3.texture);
+    if (game.tower_loc3.sprite)
+        sfSprite_destroy(game.tower_loc3.sprite);
+    if (game.tower_loc4.texture)
+        sfTexture_destroy(game.tower_loc4.texture);
+    if (game.tower_loc4.sprite)
+        sfSprite_destroy(game.tower_loc4.sprite);
+    if (game.tower_loc5.texture)
+        sfTexture_destroy(game.tower_loc5.texture);
+    if (game.tower_loc5.sprite)
+        sfSprite_destroy(game.tower_loc5.sprite);
     return 1;
 }
 
@@ -39,10 +59,75 @@ entity_t enemies()
     return ghost;
 }
 
+entity_t tower_loc_a()
+{
+    entity_t tower_loc1;
+
+    tower_loc1.texture = sfTexture_createFromFile("./objects/img/tower_location_dark.png", NULL);
+    tower_loc1.sprite = sfSprite_create();
+    sfSprite_setTexture(tower_loc1.sprite, tower_loc1.texture, sfFalse);
+    tower_loc1.pos.x = 225;
+    tower_loc1.pos.y = 450;
+    sfSprite_setPosition(tower_loc1.sprite, tower_loc1.pos);
+    return tower_loc1;
+}
+
+entity_t tower_loc_b()
+{
+    entity_t tower_loc2;
+
+    tower_loc2.texture = sfTexture_createFromFile("./objects/img/tower_location_dark.png", NULL);
+    tower_loc2.sprite = sfSprite_create();
+    sfSprite_setTexture(tower_loc2.sprite, tower_loc2.texture, sfFalse);
+    tower_loc2.pos.x = 600;
+    tower_loc2.pos.y = 700;
+    sfSprite_setPosition(tower_loc2.sprite, tower_loc2.pos);
+    return tower_loc2;
+}
+
+entity_t tower_loc_c()
+{
+    entity_t tower_loc3;
+
+    tower_loc3.texture = sfTexture_createFromFile("./objects/img/tower_location_dark.png", NULL);
+    tower_loc3.sprite = sfSprite_create();
+    sfSprite_setTexture(tower_loc3.sprite, tower_loc3.texture, sfFalse);
+    tower_loc3.pos.x = 1200;
+    tower_loc3.pos.y = 275;
+    sfSprite_setPosition(tower_loc3.sprite, tower_loc3.pos);
+    return tower_loc3;
+}
+
+entity_t tower_loc_d()
+{
+    entity_t tower_loc4;
+
+    tower_loc4.texture = sfTexture_createFromFile("./objects/img/tower_location_dark.png", NULL);
+    tower_loc4.sprite = sfSprite_create();
+    sfSprite_setTexture(tower_loc4.sprite, tower_loc4.texture, sfFalse);
+    tower_loc4.pos.x = 575;
+    tower_loc4.pos.y = 275;
+    sfSprite_setPosition(tower_loc4.sprite, tower_loc4.pos);
+    return tower_loc4;
+}
+
+entity_t tower_loc_e()
+{
+    entity_t tower_loc5;
+
+    tower_loc5.texture = sfTexture_createFromFile("./objects/img/tower_location_dark.png", NULL);
+    tower_loc5.sprite = sfSprite_create();
+    sfSprite_setTexture(tower_loc5.sprite, tower_loc5.texture, sfFalse);
+    tower_loc5.pos.x = 1150;
+    tower_loc5.pos.y = 650;
+    sfSprite_setPosition(tower_loc5.sprite, tower_loc5.pos);
+    return tower_loc5;
+}
+
 game_t gen_game(sfRenderWindow *win, game_t gm)
 {
     game_t game = gm;
-    
+
     game.bg = background(win, "objects/img/map1.png", (sfVector2f){1920.0/1280, 1080.0/720});
     if (game.music.status != 1) {
         game.music = gen_music("./objects/music/game.ogg");
@@ -50,6 +135,11 @@ game_t gen_game(sfRenderWindow *win, game_t gm)
         sfMusic_play(game.music.music);
     }
     game.ghost = enemies();
+    game.tower_loc1 = tower_loc_a();
+    game.tower_loc2 = tower_loc_b();
+    game.tower_loc3 = tower_loc_c();
+    game.tower_loc4 = tower_loc_d();
+    game.tower_loc5 = tower_loc_e();
     game.ghost.clock = sfClock_create();
     return game;
 }
@@ -66,5 +156,10 @@ game_t gameloop(sfRenderWindow *win, game_t gm, int *lock)
     sfSprite_setPosition(game.ghost.sprite, game.pos);
     sfRenderWindow_drawSprite(win, game.bg.sprite, NULL);
     sfRenderWindow_drawSprite(win, game.ghost.sprite, NULL);
+    sfRenderWindow_drawSprite(win, game.tower_loc1.sprite, NULL);
+    sfRenderWindow_drawSprite(win, game.tower_loc2.sprite, NULL);
+    sfRenderWindow_drawSprite(win, game.tower_loc3.sprite, NULL);
+    sfRenderWindow_drawSprite(win, game.tower_loc4.sprite, NULL);
+    sfRenderWindow_drawSprite(win, game.tower_loc5.sprite, NULL);
     return game;
 }

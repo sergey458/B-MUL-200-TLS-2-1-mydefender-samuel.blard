@@ -57,6 +57,18 @@ typedef struct game {
     sfVector2f pos;
     music_t music;
     entity_t ghost;
+    entity_t tower_loc1;
+    entity_t tower_loc2;
+    entity_t tower_loc3;
+    entity_t tower_loc4;
+    entity_t tower_loc5;
+    entity_t tower_loc6;
+    entity_t tower_loc7;
+    entity_t tower_loc8;
+    entity_t tower_loc9;
+    entity_t tower_loc10;
+    entity_t tower_loc11;
+    entity_t tower_loc12;
     entity_t bg;
     int is_destroyed;
     int status;
