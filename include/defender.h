@@ -53,21 +53,25 @@ typedef struct menu {
     int status;
 } menu_t;
 
+typedef struct tower {
+    entity_t loc1;
+    entity_t loc2;
+    entity_t loc3;
+    entity_t loc4;
+    entity_t loc5;
+    entity_t loc1l;
+    entity_t loc2l;
+    entity_t loc3l;
+    entity_t loc4l;
+    entity_t loc5l;
+} tower_t;
+
 typedef struct game {
     sfVector2f pos;
     music_t music;
     entity_t ghost;
-    entity_t tower_loc1;
-    entity_t tower_loc2;
-    entity_t tower_loc3;
-    entity_t tower_loc4;
-    entity_t tower_loc5;
-    entity_t tower_loc6;
-    entity_t tower_loc7;
-    entity_t tower_loc8;
-    entity_t tower_loc9;
-    entity_t tower_loc10;
     entity_t bg;
+    tower_t tower;
     int is_destroyed;
     int status;
 } game_t;
@@ -86,10 +90,11 @@ void will_it_exit(sfRenderWindow *win, menu_t menu);
 button_t exitbtn(char *path);
 int is_starting(sfRenderWindow *win, menu_t menu);
 int is_exiting(sfRenderWindow *win, menu_t menu);
-int menu_destroyer(menu_t menu);
+int menu_destroyer(menu_t menu, sfRenderWindow *win);
 int game_destroyer(game_t game);
 sound_t gen_sound(char *path);
 entity_t background(sfRenderWindow *win, char *path, sfVector2f scale);
 music_t gen_music(char *path);
 game_t timer(game_t gm, int *lock);
+tower_t gen_towers(void);
 game_t gameloop(sfRenderWindow *win, game_t gm, int *lock);

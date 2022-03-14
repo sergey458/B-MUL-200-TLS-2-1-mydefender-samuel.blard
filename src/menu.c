@@ -8,7 +8,7 @@
 #include <SFML/Graphics.h>
 #include "../include/defender.h"
 
-int menu_destroyer(menu_t menu)
+int menu_destroyer(menu_t menu, sfRenderWindow *win)
 {
     sfSprite_destroy(menu.bg.sprite);
     sfTexture_destroy(menu.bg.texture);

@@ -11,10 +11,10 @@
 #include <SFML/Window.h>
 #include <SFML/System.h>
 
-void destroyer(scene_t scene)
+void destroyer(scene_t scene, sfRenderWindow *win)
 {
     if (scene.current == 0)
-        menu_destroyer(scene.menu);
+        menu_destroyer(scene.menu, win);
     else if (scene.current == 1)
         game_destroyer(scene.game);
 }
@@ -24,17 +24,17 @@ scene_t analyse_events(sfRenderWindow *window, sfEvent event, scene_t sc)
     scene_t scene = sc;
 
     if (event.type == sfEvtClosed) {
-        destroyer(scene);
+        destroyer(scene, window);
         sfRenderWindow_close(window);
     }
     if (is_exiting(window, scene.menu) == 1)
         if (event.type == sfEvtMouseButtonPressed) {
-            scene.menu.is_destroyed = menu_destroyer(scene.menu);
+            scene.menu.is_destroyed = menu_destroyer(scene.menu, window);
             sfRenderWindow_close(window);
         }
     if (is_starting(window, scene.menu) == 1)
         if (event.type == sfEvtMouseButtonPressed) {
-            scene.menu.is_destroyed = menu_destroyer(scene.menu);
+            scene.menu.is_destroyed = menu_destroyer(scene.menu, window);
             scene.status = 1;
         }
     return scene;
