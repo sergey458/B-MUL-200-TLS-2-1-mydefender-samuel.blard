@@ -28,7 +28,6 @@ scene_t analyse_events(sfRenderWindow *window, sfEvent event, scene_t sc)
     }
     if (is_exiting(window, scene.menu) == 1)
         if (event.type == sfEvtMouseButtonPressed) {
-            scene.menu.is_destroyed = menu_destroyer(scene.menu);
             sfRenderWindow_close(window);
         }
     if (is_starting(window, scene.menu) == 1)
