@@ -8,18 +8,13 @@
 #include <SFML/Graphics.h>
 #include "../include/defender.h"
 
-int menu_destroyer(menu_t menu, sfRenderWindow *win)
+int menu_destroyer(menu_t menu)
 {
     sfSprite_destroy(menu.bg.sprite);
-    sfTexture_destroy(menu.bg.texture);
     sfSprite_destroy(menu.start_button.sprite);
-    sfTexture_destroy(menu.start_button.texture);
     sfSprite_destroy(menu.start_button_r.sprite);
-    sfTexture_destroy(menu.start_button_r.texture);
     sfSprite_destroy(menu.exit_button.sprite);
-    sfTexture_destroy(menu.exit_button.texture);
     sfSprite_destroy(menu.exit_button_r.sprite);
-    sfTexture_destroy(menu.exit_button_r.texture);
     sfMusic_destroy(menu.music.music);
     return 1;
 }
