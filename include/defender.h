@@ -53,6 +53,19 @@ typedef struct menu {
     int status;
 } menu_t;
 
+typedef struct enemies {
+    entity_t en1;
+    entity_t en2;
+    entity_t en3;
+    entity_t en4;
+    entity_t en5;
+    entity_t en6;
+    entity_t en7;
+    entity_t en8;
+    entity_t en9;
+} enemies_t;
+
+
 typedef struct tower {
     entity_t loc1;
     entity_t loc2;
@@ -69,9 +82,11 @@ typedef struct tower {
 typedef struct game {
     sfVector2f pos;
     music_t music;
+    enemies_t enemy;
     entity_t ghost;
     entity_t bg;
     tower_t tower;
+    sfVector2f def_pos;
     int is_destroyed;
     int status;
 } game_t;
@@ -99,3 +114,7 @@ game_t timer(game_t gm, int *lock);
 tower_t gen_towers(void);
 game_t gameloop(sfRenderWindow *win, game_t gm, int *lock);
 void tower_event(game_t game, sfRenderWindow *win);
+sfVector2f move(sfVector2f ghost_pos, int *lock, sfVector2f def_pos);
+enemies_t get_enemies(enemies_t enem);
+entity_t enemies();
+void enemies_pos(game_t game);

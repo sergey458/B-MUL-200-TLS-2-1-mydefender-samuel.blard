@@ -58,6 +58,7 @@ int main(void)
     scene.current = 0;
     scene.game.pos.x = 415;
     scene.game.pos.y = 1000;
+    scene.game.def_pos = scene.game.pos;
     while (sfRenderWindow_isOpen(win)) {
         sfRenderWindow_clear(win, sfBlack);
         while (sfRenderWindow_pollEvent(win, &event)) {

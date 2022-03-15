@@ -32,16 +32,6 @@ int game_destroyer(game_t game)
     return 1;
 }
 
-entity_t enemies()
-{
-    entity_t ghost;
-
-    ghost.texture = sfTexture_createFromFile("./objects/img/fantome.png", NULL);
-    ghost.sprite = sfSprite_create();
-    sfSprite_setTexture(ghost.sprite, ghost.texture, sfFalse);
-    return ghost;
-}
-
 game_t gen_game(sfRenderWindow *win, game_t gm)
 {
     game_t game = gm;
@@ -53,6 +43,7 @@ game_t gen_game(sfRenderWindow *win, game_t gm)
         sfMusic_play(game.music.music);
     }
     game.ghost = enemies();
+    game.enemy = get_enemies(game.enemy);
     game.ghost.clock = sfClock_create();
     game.tower = gen_towers();
     return game;
@@ -64,11 +55,10 @@ game_t gameloop(sfRenderWindow *win, game_t gm, int *lock)
     
     if (game.status != 1){
         game = gen_game(win, game);
-        
         game.status = 1;
     }
     game = timer(game, lock);
-    sfSprite_setPosition(game.ghost.sprite, game.pos);
+    enemies_pos(game);
     sfRenderWindow_drawSprite(win, game.bg.sprite, NULL);
     sfRenderWindow_drawSprite(win, game.ghost.sprite, NULL);
     tower_event(game, win);
