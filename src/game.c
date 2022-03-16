@@ -46,21 +46,33 @@ game_t gen_game(sfRenderWindow *win, game_t gm)
     game.enemy = get_enemies(game.enemy);
     game.ghost.clock = sfClock_create();
     game.tower = gen_towers();
+    game.pause = btn_gen("objects/img/pause.png", (sfVector2f){0, 0});
+    game.pause_r = btn_gen("objects/img/pause_r.png", (sfVector2f){0, 0});
     return game;
 }
 
 game_t gameloop(sfRenderWindow *win, game_t gm, int *lock)
 {
     game_t game = gm;
-    
-    if (game.status != 1){
-        game = gen_game(win, game);
-        game.status = 1;
+    sfEvent event;
+
+    while (game.exit == 0) {
+        sfRenderWindow_clear(win, sfBlack);
+        if (game.status != 1){
+            game = gen_game(win, game);
+            game.status = 1;
+        }
+        while (sfRenderWindow_pollEvent(win, &event)) {
+            game = game_event(win, event, game);
+        }
+        game = timer(game, lock);
+        enemies_pos(game);
+        sfRenderWindow_drawSprite(win, game.bg.sprite, NULL);
+        sfRenderWindow_drawSprite(win, game.ghost.sprite, NULL);
+        tower_event(game, win);
+        will_it_pause(win, game);
+        game = pausemenu(win, game);
+        sfRenderWindow_display(win);
     }
-    game = timer(game, lock);
-    enemies_pos(game);
-    sfRenderWindow_drawSprite(win, game.bg.sprite, NULL);
-    sfRenderWindow_drawSprite(win, game.ghost.sprite, NULL);
-    tower_event(game, win);
     return game;
 }

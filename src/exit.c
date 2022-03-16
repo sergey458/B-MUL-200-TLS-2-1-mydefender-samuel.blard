@@ -29,7 +29,8 @@ void will_it_exit(sfRenderWindow *win, menu_t menu)
     if (mouse_pos.x > 1250 && mouse_pos.x < 1850 &&
         mouse_pos.y > 600 && mouse_pos.y < 800) {
         sfRenderWindow_drawSprite(win, menu.exit_button_r.sprite, NULL);
-    } else {
+    } 
+    else {
         sfRenderWindow_drawSprite(win, menu.exit_button.sprite, NULL);
     }
 }

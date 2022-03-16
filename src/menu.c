@@ -38,13 +38,21 @@ menu_t gen_menu(sfRenderWindow *win, menu_t me)
 menu_t mainmenu(sfRenderWindow *win, menu_t me)
 {
     menu_t menu = me;
+    sfEvent event;
 
-    if (menu.status != 1) {
-        menu = gen_menu(win, menu);
-        menu.status = 1;
+    while (menu.exit == 0) {
+        sfRenderWindow_clear(win, sfBlack);
+        if (menu.status != 1) {
+            menu = gen_menu(win, menu);
+            menu.status = 1;
+        }
+        while (sfRenderWindow_pollEvent(win, &event)) {
+            menu = menu_event(win, event, menu);
+        }
+        sfRenderWindow_drawSprite(win, menu.bg.sprite, NULL);
+        will_it_exit(win, menu);
+        will_it_start(win, menu);
+        sfRenderWindow_display(win);
     }
-    sfRenderWindow_drawSprite(win, menu.bg.sprite, NULL);
-    will_it_exit(win, menu);
-    will_it_start(win, menu);
     return menu;
 }

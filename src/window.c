@@ -4,6 +4,7 @@
 ** File description:
 ** window
 */
+
 #include "../include/defender.h"
 #include <SFML/Graphics.h>
 #include <SFML/Audio.h>
@@ -51,26 +52,28 @@ sfRenderWindow *window(void)
 int main(void)
 {
     sfRenderWindow *win = window();
-    sfEvent event;
     scene_t scene;
     int lock[] = {0};
 
     scene.current = 0;
     scene.game.pos.x = 415;
     scene.game.pos.y = 1000;
+    scene.menu.exit = 0;
     scene.game.def_pos = scene.game.pos;
+    scene.game.pause.status = 0;
     while (sfRenderWindow_isOpen(win)) {
         sfRenderWindow_clear(win, sfBlack);
-        while (sfRenderWindow_pollEvent(win, &event)) {
-            scene = analyse_events(win, event, scene);
-            if (scene.status == 1)
-                scene.current = 1;
-        }
-        if (scene.current == 0)
+        if (scene.menu.exit == 0) {
             scene.menu = mainmenu(win, scene.menu);
-        if (scene.current == 1) {
-            scene.game = gameloop(win, scene.game, lock);
+            scene.current = 0;
         }
+        if (scene.menu.exit == 1) {
+            scene.menu.is_destroyed = menu_destroyer(scene.menu);
+            scene.game = gameloop(win, scene.game, lock);
+            scene.current = 1;
+        }
+        if (scene.menu.exit == 2 || scene.game.exit == 2)
+            sfRenderWindow_close(win);
         sfRenderWindow_display(win);
     }
     destroyer(scene);

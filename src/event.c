@@ -1,0 +1,48 @@
+/*
+** EPITECH PROJECT, 2022
+** B-MUL-200-TLS-2-1-mydefender-samuel.blard
+** File description:
+** event
+*/
+
+#include "../include/defender.h"
+#include <SFML/Graphics.h>
+#include <SFML/Audio.h>
+#include <SFML/Graphics/Export.h>
+#include <SFML/Window.h>
+#include <SFML/System.h>
+
+menu_t menu_event(sfRenderWindow *window, sfEvent event, menu_t me)
+{
+    menu_t menu = me;
+
+    if (event.type == sfEvtClosed) {
+        menu.exit = 2;
+    }
+    if (is_exiting(window, menu) == 1)
+        if (event.type == sfEvtMouseButtonPressed) {
+            menu.exit = 2;
+        }
+    if (is_starting(window, menu) == 1)
+        if (event.type == sfEvtMouseButtonPressed) {
+            menu.exit = 1;
+        }
+    return menu;
+}
+
+game_t game_event(sfRenderWindow *window, sfEvent event, game_t ga)
+{
+    game_t game = ga;
+
+    if (event.type == sfEvtClosed) {
+        game.exit = 2;
+    }
+    if (is_pausing(window, game) == 1)
+        if (event.type == sfEvtMouseButtonPressed) {
+            if (game.pause.status != 1)
+                game.pause.status = 1;
+            else
+                game.pause.status = 0;
+        }
+    return game;
+}

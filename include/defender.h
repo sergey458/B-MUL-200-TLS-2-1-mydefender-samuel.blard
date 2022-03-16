@@ -27,6 +27,8 @@ typedef struct button {
     sfTexture *texture;
     sfVector2f pos;
     sfIntRect rect;
+    int status;
+    int n;
 } button_t;
 
 typedef struct sound {
@@ -51,6 +53,7 @@ typedef struct menu {
     entity_t bg;
     int is_destroyed;
     int status;
+    int exit;
 } menu_t;
 
 typedef struct enemies {
@@ -87,8 +90,11 @@ typedef struct game {
     entity_t bg;
     tower_t tower;
     sfVector2f def_pos;
+    button_t pause;
+    button_t pause_r;
     int is_destroyed;
     int status;
+    int exit;
 } game_t;
 
 typedef struct scene {
@@ -118,3 +124,9 @@ sfVector2f move(sfVector2f ghost_pos, int *lock, sfVector2f def_pos);
 enemies_t get_enemies(enemies_t enem);
 entity_t enemies();
 void enemies_pos(game_t game);
+menu_t menu_event(sfRenderWindow *window, sfEvent event, menu_t me);
+game_t game_event(sfRenderWindow *window, sfEvent event, game_t ga);
+button_t btn_gen(char *path, sfVector2f pos);
+game_t pausemenu(sfRenderWindow *win, game_t game);
+int is_pausing(sfRenderWindow *win, game_t game);
+void will_it_pause(sfRenderWindow *win, game_t game);
