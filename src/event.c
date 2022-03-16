@@ -39,10 +39,21 @@ game_t game_event(sfRenderWindow *window, sfEvent event, game_t ga)
     }
     if (is_pausing(window, game) == 1)
         if (event.type == sfEvtMouseButtonPressed) {
-            if (game.pause.status != 1)
-                game.pause.status = 1;
-            else
-                game.pause.status = 0;
+            game.pause.status = 1;
+        }
+    return game;
+}
+
+game_t pause_event(sfRenderWindow *window, sfEvent event, game_t ga, pause_t pause)
+{
+    game_t game = ga;
+
+    if (event.type == sfEvtClosed) {
+        game.exit = 2;
+    }
+    if (is_resuming(window, pause) == 1)
+        if (event.type == sfEvtMouseButtonPressed) {
+            game.pause.status = 0;
         }
     return game;
 }

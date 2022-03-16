@@ -29,6 +29,8 @@ int game_destroyer(game_t game)
     sfSprite_destroy(game.tower.loc4l.sprite);
     sfSprite_destroy(game.tower.loc5.sprite);
     sfSprite_destroy(game.tower.loc5l.sprite);
+    sfSprite_destroy(game.pause.sprite);
+    sfSprite_destroy(game.pause_r.sprite);
     return 1;
 }
 

@@ -104,6 +104,20 @@ typedef struct scene {
     int current;
 } scene_t;
 
+typedef struct pause {
+    button_t bg;
+    button_t menu;
+    button_t new_game;
+    button_t quit;
+    button_t resume;
+    button_t settings;
+    button_t menu_r;
+    button_t new_game_r;
+    button_t quit_r;
+    button_t resume_r;
+    button_t settings_r;
+} pause_t;
+
 menu_t mainmenu(sfRenderWindow *win, menu_t me);
 void will_it_start(sfRenderWindow *win, menu_t menu);
 button_t startbtn(char *path);
@@ -130,3 +144,6 @@ button_t btn_gen(char *path, sfVector2f pos);
 game_t pausemenu(sfRenderWindow *win, game_t game);
 int is_pausing(sfRenderWindow *win, game_t game);
 void will_it_pause(sfRenderWindow *win, game_t game);
+void will_it_resume(sfRenderWindow *win, pause_t pause);
+int is_resuming(sfRenderWindow *win, pause_t pause);
+game_t pause_event(sfRenderWindow *window, sfEvent event, game_t ga, pause_t pause);
