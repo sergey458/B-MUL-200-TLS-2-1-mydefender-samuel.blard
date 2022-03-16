@@ -43,6 +43,14 @@ pause_t gen_pause(void)
     pause.bg = btn_gen("objects/img/pausemenu.png", (sfVector2f){0, 0});
     pause.resume = btn_gen("objects/img/pause/resume.png", (sfVector2f){650, 825});
     pause.resume_r = btn_gen("objects/img/pause/resume_r.png", (sfVector2f){650, 825});
+    pause.quit = btn_gen("objects/img/pause/quit.png", (sfVector2f){1015, 550});
+    pause.quit_r = btn_gen("objects/img/pause/quit_r.png", (sfVector2f){1015, 550});
+    pause.menu = btn_gen("objects/img/pause/menu.png", (sfVector2f){300, 550});
+    pause.menu_r = btn_gen("objects/img/pause/menu_r.png", (sfVector2f){300, 550});
+    pause.new_game = btn_gen("objects/img/pause/new.png", (sfVector2f){300, 275});
+    pause.new_game_r = btn_gen("objects/img/pause/new_r.png", (sfVector2f){300, 275});
+    pause.settings = btn_gen("objects/img/pause/settings.png", (sfVector2f){1015, 275});
+    pause.settings_r = btn_gen("objects/img/pause/settings_r.png", (sfVector2f){1015, 275});
     return pause;
 }
 
@@ -51,6 +59,14 @@ void pause_destroyer(pause_t pause)
     sfSprite_destroy(pause.bg.sprite);
     sfSprite_destroy(pause.resume.sprite);
     sfSprite_destroy(pause.resume_r.sprite);
+    sfSprite_destroy(pause.quit.sprite);
+    sfSprite_destroy(pause.quit_r.sprite);
+    sfSprite_destroy(pause.menu.sprite);
+    sfSprite_destroy(pause.menu_r.sprite);
+    sfSprite_destroy(pause.new_game.sprite);
+    sfSprite_destroy(pause.new_game_r.sprite);
+    sfSprite_destroy(pause.settings.sprite);
+    sfSprite_destroy(pause.settings_r.sprite);
 }
 
 game_t pausemenu(sfRenderWindow *win, game_t game)
@@ -68,6 +84,10 @@ game_t pausemenu(sfRenderWindow *win, game_t game)
         }
         sfRenderWindow_drawSprite(win, game.bg.sprite, NULL);
         sfRenderWindow_drawSprite(win, pause.bg.sprite, NULL);
+        will_it_settings(win, pause);
+        will_it_new_game(win, pause);
+        will_it_menu(win, pause);
+        will_it_quit(win, pause);
         will_it_resume(win, pause);
         while (sfRenderWindow_pollEvent(win, &event)) {
             game = pause_event(win, event, game, pause);

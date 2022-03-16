@@ -55,5 +55,9 @@ game_t pause_event(sfRenderWindow *window, sfEvent event, game_t ga, pause_t pau
         if (event.type == sfEvtMouseButtonPressed) {
             game.pause.status = 0;
         }
+    if (is_quiting(window, pause) == 1)
+        if (event.type == sfEvtMouseButtonPressed) {
+            game.exit = 2;
+        }
     return game;
 }

@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2022
 ** B-MUL-200-TLS-2-1-mydefender-samuel.blard
 ** File description:
-** exit
+** resume
 */
 
 #include <SFML/Graphics.h>
