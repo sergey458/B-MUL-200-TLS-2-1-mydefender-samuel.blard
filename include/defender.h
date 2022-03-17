@@ -89,6 +89,7 @@ typedef struct game {
     entity_t ghost;
     entity_t bg;
     tower_t tower;
+    entity_t tower_menu;
     sfVector2f def_pos;
     button_t pause;
     button_t pause_r;
