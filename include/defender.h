@@ -68,6 +68,15 @@ typedef struct enemies {
     entity_t en9;
 } enemies_t;
 
+typedef struct shop {
+    button_t shop_menu;
+    entity_t tower_type1;
+    entity_t tower_type2;
+    entity_t tower_type3;
+    entity_t tower_type4;
+    int status;
+} shop_t;
+
 
 typedef struct tower {
     entity_t loc1;
@@ -93,6 +102,7 @@ typedef struct game {
     sfVector2f def_pos;
     button_t pause;
     button_t pause_r;
+    shop_t shop;
     int is_destroyed;
     int status;
     int exit;
@@ -156,3 +166,5 @@ void will_it_settings(sfRenderWindow *win, pause_t pause);
 int is_settings(sfRenderWindow *win, pause_t pause);
 void will_it_new_game(sfRenderWindow *win, pause_t pause);
 int is_new_game(sfRenderWindow *win, pause_t pause);
+int is_towerclick(game_t game, sfRenderWindow *win);
+game_t show_shop(game_t game, int towerclick);

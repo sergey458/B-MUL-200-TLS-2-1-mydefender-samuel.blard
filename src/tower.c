@@ -41,6 +41,24 @@ void tower_event(game_t game, sfRenderWindow *win)
         sfRenderWindow_drawSprite(win, game.tower.loc5.sprite, NULL);
 }
 
+int is_towerclick(game_t game, sfRenderWindow *win)
+{
+    sfVector2i mouse;
+
+    mouse = sfMouse_getPositionRenderWindow(win);
+    if (mouse.x > 225 && mouse.x < 353 && mouse.y > 450 && mouse.y < 578)
+        return 1;
+    if (mouse.x > 600 && mouse.x < 728 && mouse.y > 700 && mouse.y < 828)
+        return 2;
+    if (mouse.x > 1200 && mouse.x < 1328 && mouse.y > 275 && mouse.y < 403)
+        return 3;
+    if (mouse.x > 575 && mouse.x < 703 && mouse.y > 275 && mouse.y < 403)
+        return 4;
+    if (mouse.x > 1150 && mouse.x < 1278 && mouse.y > 650 && mouse.y < 778)
+        return 5;
+    return 0;
+}
+
 entity_t tower_loc(char *path, int x, int y)
 {
     entity_t tower;

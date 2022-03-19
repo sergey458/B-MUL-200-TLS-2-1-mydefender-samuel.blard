@@ -50,6 +50,7 @@ game_t gen_game(sfRenderWindow *win, game_t gm)
     game.tower = gen_towers();
     game.pause = btn_gen("objects/img/pause.png", (sfVector2f){0, 0});
     game.pause_r = btn_gen("objects/img/pause_r.png", (sfVector2f){0, 0});
+    game.shop.shop_menu = btn_gen("objects/img/shop/tower_shop.png", (sfVector2f){0, 0});
     return game;
 }
 
@@ -73,6 +74,10 @@ game_t gameloop(sfRenderWindow *win, game_t gm, int *lock)
         sfRenderWindow_drawSprite(win, game.ghost.sprite, NULL);
         tower_event(game, win);
         will_it_pause(win, game);
+        if (game.shop.status == 1) {
+            sfSprite_setPosition(game.shop.shop_menu.sprite, game.shop.shop_menu.pos);
+            sfRenderWindow_drawSprite(win, game.shop.shop_menu.sprite, NULL);
+        }
         game = pausemenu(win, game);
         sfRenderWindow_display(win);
     }
