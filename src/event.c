@@ -38,6 +38,9 @@ game_t game_event(sfRenderWindow *window, sfEvent event, game_t ga)
     if (event.type == sfEvtClosed) {
         game.exit = 2;
     }
+    if (sfKeyboard_isKeyPressed(sfKeyEscape) == sfTrue) {
+        game.pause.status = 1;
+    }
     if (is_pausing(window, game) == 1)
         if (event.type == sfEvtMouseButtonPressed) {
             game.pause.status = 1;
