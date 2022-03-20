@@ -19,8 +19,8 @@ int what_to_buy(game_t game, sfRenderWindow *win)
     sfVector2f pos;
 
     mouse = sfMouse_getPositionRenderWindow(win);
-    pos.x = game.shop.shop_menu.pos.x + 86;
-    pos.y = game.shop.shop_menu.pos.y + 86;
+    pos.x = game.shop.shop_menu.pos.x;
+    pos.y = game.shop.shop_menu.pos.y;
     if (mouse.x > pos.x && mouse.x < (pos.x + 150)
     && mouse.y > pos.y && mouse.y < (pos.y + 150))
         return 1;
