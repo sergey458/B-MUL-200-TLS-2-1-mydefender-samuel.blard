@@ -16,6 +16,7 @@ int menu_destroyer(menu_t menu)
     sfSprite_destroy(menu.exit_button.sprite);
     sfSprite_destroy(menu.exit_button_r.sprite);
     sfMusic_destroy(menu.music.music);
+    sfSound_destroy(menu.sound.sound);
     return 1;
 }
 
@@ -34,6 +35,9 @@ menu_t gen_menu(sfRenderWindow *win, menu_t me)
     menu.exit_button_r = exitbtn("./objects/img/menu/exit_r.png");
     menu.htp_button = btn_gen("objects/img/htp/htp.png", (sfVector2f){1450, 800});
     menu.htp_button_r = btn_gen("objects/img/htp/htp_r.png", menu.htp_button.pos);
+    menu.sound.soundbuffer = sfSoundBuffer_createFromFile("objects/music/click.ogg");
+    menu.sound.sound = sfSound_create();
+    sfSound_setBuffer(menu.sound.sound, menu.sound.soundbuffer);
     return menu;
 }
 

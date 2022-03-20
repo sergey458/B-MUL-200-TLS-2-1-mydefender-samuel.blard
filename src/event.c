@@ -22,14 +22,17 @@ menu_t menu_event(sfRenderWindow *window, sfEvent event, menu_t me)
     if (is_exiting(window, menu) == 1)
         if (event.type == sfEvtMouseButtonPressed) {
             menu.exit = 2;
+            sfSound_play(menu.sound.sound);
         }
     if (is_starting(window, menu) == 1)
         if (event.type == sfEvtMouseButtonPressed) {
             menu.exit = 1;
+            sfSound_play(menu.sound.sound);
         }
     if (is_htp(window, menu) == 1)
         if (event.type == sfEvtMouseButtonPressed) {
             menu.htp_status = 1;
+            sfSound_play(menu.sound.sound);
         }
     return menu;
 }
@@ -66,6 +69,7 @@ game_t game_event(sfRenderWindow *window, sfEvent event, game_t ga)
     }
     if (towerclick > 0 && placed == 0)
         if (event.type == sfEvtMouseButtonPressed) {
+            sfSound_play(game.sound.sound);
             game = show_shop(game, towerclick);
             game.shop.status = 1;
         }

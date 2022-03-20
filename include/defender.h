@@ -34,7 +34,7 @@ typedef struct button {
 
 typedef struct sound {
     int status;
-    sfSound *music;
+    sfSound *sound;
     sfSoundBuffer *soundbuffer;
 } sound_t;
 
@@ -117,6 +117,7 @@ typedef struct game {
     button_t pause;
     button_t pause_r;
     shop_t shop;
+    sound_t sound;
     int tow;
     int is_destroyed;
     int status;

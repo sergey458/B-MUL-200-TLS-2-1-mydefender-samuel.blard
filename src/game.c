@@ -36,6 +36,7 @@ int game_destroyer(game_t game)
     sfSprite_destroy(game.shop.tower_type2.sprite);
     sfSprite_destroy(game.shop.tower_type3.sprite);
     sfSprite_destroy(game.shop.tower_type4.sprite);
+    sfSound_destroy(game.sound.sound);
     return 1;
 }
 
@@ -60,6 +61,9 @@ game_t gen_game(sfRenderWindow *win, game_t gm)
     game.shop.tower_type2 = sprite_gen("objects/img/shop/tower_75.png", (sfVector2f){0, 0});
     game.shop.tower_type3 = sprite_gen("objects/img/shop/tower_125.png", (sfVector2f){0, 0});
     game.shop.tower_type4 = sprite_gen("objects/img/shop/tower_200.png", (sfVector2f){0, 0});
+    game.sound.soundbuffer = sfSoundBuffer_createFromFile("objects/music/shop.ogg");
+    game.sound.sound = sfSound_create();
+    sfSound_setBuffer(game.sound.sound, game.sound.soundbuffer);
     game.tower.loc1.changed = 0;
     game.tower.loc2.changed = 0;
     game.tower.loc3.changed = 0;

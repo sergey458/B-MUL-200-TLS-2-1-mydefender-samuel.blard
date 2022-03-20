@@ -23,7 +23,7 @@ sound_t gen_sound(char *path)
     sfSound_setBuffer(sound, soundbuffer);
     sfSound_play(sound);
     s.status = 1;
-    s.music = sound;
+    s.sound = sound;
     s.soundbuffer = soundbuffer;
     return s;
 }
