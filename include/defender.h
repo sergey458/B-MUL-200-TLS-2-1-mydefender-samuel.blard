@@ -20,6 +20,7 @@ typedef struct entity {
         sfVector2f pos;
         sfClock *clock;
         sfTime *time;
+        int changed;
 } entity_t;
 
 typedef struct button {
@@ -89,6 +90,11 @@ typedef struct tower {
     entity_t loc3l;
     entity_t loc4l;
     entity_t loc5l;
+    int s1;
+    int s2;
+    int s3;
+    int s4;
+    int s5;
 } tower_t;
 
 typedef struct game {
@@ -103,6 +109,7 @@ typedef struct game {
     button_t pause;
     button_t pause_r;
     shop_t shop;
+    int tow;
     int is_destroyed;
     int status;
     int exit;
@@ -139,6 +146,7 @@ int is_exiting(sfRenderWindow *win, menu_t menu);
 int menu_destroyer(menu_t menu);
 int game_destroyer(game_t game);
 sound_t gen_sound(char *path);
+entity_t sprite_gen(char *path, sfVector2f pos);
 entity_t background(sfRenderWindow *win, char *path, sfVector2f scale);
 music_t gen_music(char *path);
 game_t timer(game_t gm, int *lock);
@@ -168,3 +176,10 @@ void will_it_new_game(sfRenderWindow *win, pause_t pause);
 int is_new_game(sfRenderWindow *win, pause_t pause);
 int is_towerclick(game_t game, sfRenderWindow *win);
 game_t show_shop(game_t game, int towerclick);
+int what_to_buy(game_t game, sfRenderWindow *win);
+void tower1(sfRenderWindow *win, sfVector2i mouse, game_t game);
+void tower2(sfRenderWindow *win, sfVector2i mouse, game_t game);
+void tower3(sfRenderWindow *win, sfVector2i mouse, game_t game);
+void tower4(sfRenderWindow *win, sfVector2i mouse, game_t game);
+void tower5(sfRenderWindow *win, sfVector2i mouse, game_t game);
+game_t place_tower(int tower, int emplacement, game_t game);

@@ -5,7 +5,6 @@
 ** tower
 */
 
-
 #include "../include/defender.h"
 #include <SFML/Graphics.h>
 #include <SFML/Audio.h>
@@ -19,26 +18,11 @@ void tower_event(game_t game, sfRenderWindow *win)
     sfVector2i mouse;
 
     mouse = sfMouse_getPositionRenderWindow(win);
-    if (mouse.x > 225 && mouse.x < 353 && mouse.y > 450 && mouse.y < 578)
-        sfRenderWindow_drawSprite(win, game.tower.loc1l.sprite, NULL);
-    else
-        sfRenderWindow_drawSprite(win, game.tower.loc1.sprite, NULL);
-    if (mouse.x > 600 && mouse.x < 728 && mouse.y > 700 && mouse.y < 828)
-        sfRenderWindow_drawSprite(win, game.tower.loc2l.sprite, NULL);
-    else
-        sfRenderWindow_drawSprite(win, game.tower.loc2.sprite, NULL);
-    if (mouse.x > 1200 && mouse.x < 1328 && mouse.y > 275 && mouse.y < 403)
-        sfRenderWindow_drawSprite(win, game.tower.loc3l.sprite, NULL);
-    else
-        sfRenderWindow_drawSprite(win, game.tower.loc3.sprite, NULL);
-    if (mouse.x > 575 && mouse.x < 703 && mouse.y > 275 && mouse.y < 403)
-        sfRenderWindow_drawSprite(win, game.tower.loc4l.sprite, NULL);
-    else
-        sfRenderWindow_drawSprite(win, game.tower.loc4.sprite, NULL);
-    if (mouse.x > 1150 && mouse.x < 1278 && mouse.y > 650 && mouse.y < 778)
-        sfRenderWindow_drawSprite(win, game.tower.loc5l.sprite, NULL);
-    else
-        sfRenderWindow_drawSprite(win, game.tower.loc5.sprite, NULL);
+    tower1(win, mouse, game);
+    tower2(win, mouse, game);
+    tower3(win, mouse, game);
+    tower4(win, mouse, game);
+    tower5(win, mouse, game);
 }
 
 int is_towerclick(game_t game, sfRenderWindow *win)
@@ -46,15 +30,20 @@ int is_towerclick(game_t game, sfRenderWindow *win)
     sfVector2i mouse;
 
     mouse = sfMouse_getPositionRenderWindow(win);
-    if (mouse.x > 225 && mouse.x < 353 && mouse.y > 450 && mouse.y < 578)
+    if (mouse.x > 225 && mouse.x < 353 && mouse.y > 450 && mouse.y < 578
+    && game.tower.loc1.changed == 0)
         return 1;
-    if (mouse.x > 600 && mouse.x < 728 && mouse.y > 700 && mouse.y < 828)
+    if (mouse.x > 600 && mouse.x < 728 && mouse.y > 700 && mouse.y < 828
+    && game.tower.loc2.changed == 0)
         return 2;
-    if (mouse.x > 1200 && mouse.x < 1328 && mouse.y > 275 && mouse.y < 403)
+    if (mouse.x > 1200 && mouse.x < 1328 && mouse.y > 275 && mouse.y < 403
+    && game.tower.loc3.changed == 0)
         return 3;
-    if (mouse.x > 575 && mouse.x < 703 && mouse.y > 275 && mouse.y < 403)
+    if (mouse.x > 575 && mouse.x < 703 && mouse.y > 275 && mouse.y < 403
+    && game.tower.loc4.changed == 0)
         return 4;
-    if (mouse.x > 1150 && mouse.x < 1278 && mouse.y > 650 && mouse.y < 778)
+    if (mouse.x > 1150 && mouse.x < 1278 && mouse.y > 650 && mouse.y < 778
+    && game.tower.loc5.changed == 0)
         return 5;
     return 0;
 }

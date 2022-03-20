@@ -31,6 +31,11 @@ int game_destroyer(game_t game)
     sfSprite_destroy(game.tower.loc5l.sprite);
     sfSprite_destroy(game.pause.sprite);
     sfSprite_destroy(game.pause_r.sprite);
+    sfSprite_destroy(game.shop.shop_menu.sprite);
+    sfSprite_destroy(game.shop.tower_type1.sprite);
+    sfSprite_destroy(game.shop.tower_type2.sprite);
+    sfSprite_destroy(game.shop.tower_type3.sprite);
+    sfSprite_destroy(game.shop.tower_type4.sprite);
     return 1;
 }
 
@@ -51,6 +56,20 @@ game_t gen_game(sfRenderWindow *win, game_t gm)
     game.pause = btn_gen("objects/img/pause.png", (sfVector2f){0, 0});
     game.pause_r = btn_gen("objects/img/pause_r.png", (sfVector2f){0, 0});
     game.shop.shop_menu = btn_gen("objects/img/shop/tower_shop.png", (sfVector2f){0, 0});
+    game.shop.tower_type1 = sprite_gen("objects/img/shop/tower_50.png", (sfVector2f){0, 0});
+    game.shop.tower_type2 = sprite_gen("objects/img/shop/tower_75.png", (sfVector2f){0, 0});
+    game.shop.tower_type3 = sprite_gen("objects/img/shop/tower_125.png", (sfVector2f){0, 0});
+    game.shop.tower_type4 = sprite_gen("objects/img/shop/tower_200.png", (sfVector2f){0, 0});
+    game.tower.loc1.changed = 0;
+    game.tower.loc2.changed = 0;
+    game.tower.loc3.changed = 0;
+    game.tower.loc4.changed = 0;
+    game.tower.loc5.changed = 0;
+    game.tower.s1 = 0;
+    game.tower.s2 = 0;
+    game.tower.s3 = 0;
+    game.tower.s4 = 0;
+    game.tower.s5 = 0;
     return game;
 }
 

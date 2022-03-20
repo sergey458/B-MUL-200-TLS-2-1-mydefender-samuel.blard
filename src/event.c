@@ -33,6 +33,7 @@ menu_t menu_event(sfRenderWindow *window, sfEvent event, menu_t me)
 game_t game_event(sfRenderWindow *window, sfEvent event, game_t ga)
 {
     game_t game = ga;
+    int placed = 0;
     int towerclick = is_towerclick(game, window);
 
     if (event.type == sfEvtClosed) {
@@ -45,16 +46,25 @@ game_t game_event(sfRenderWindow *window, sfEvent event, game_t ga)
         if (event.type == sfEvtMouseButtonPressed) {
             game.pause.status = 1;
         }
-    if (towerclick > 0)
-        if (event.type == sfEvtMouseButtonPressed) {
-            game = show_shop(game, towerclick);
-            game.shop.status = 1;
+    if (game.shop.status == 1)
+    {
+        game.tow = what_to_buy(game, window);
+        if (event.type == sfEvtMouseButtonPressed && game.tow > 0) {
+            game.shop.status = 0;
+            placed = 1;
+            game = place_tower(game.tow, towerclick, game);
         }
+    }
     if (towerclick == 0 && game.shop.status == 1) {
         if (event.type == sfEvtMouseButtonPressed) {
             game.shop.status = 0;
         }
     }
+    if (towerclick > 0 && placed == 0)
+        if (event.type == sfEvtMouseButtonPressed) {
+            game = show_shop(game, towerclick);
+            game.shop.status = 1;
+        }
     return game;
 }
 

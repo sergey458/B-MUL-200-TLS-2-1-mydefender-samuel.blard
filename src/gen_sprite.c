@@ -20,3 +20,16 @@ button_t btn_gen(char *path, sfVector2f pos)
     sfSprite_setPosition(button.sprite, button.pos);
     return button;
 }
+
+entity_t sprite_gen(char *path, sfVector2f pos)
+{
+    entity_t sprite;
+
+    sprite.pos.x = pos.x;
+    sprite.pos.y = pos.y;
+    sprite.sprite = sfSprite_create();
+    sprite.texture = sfTexture_createFromFile(path, NULL);
+    sfSprite_setTexture(sprite.sprite, sprite.texture, sfTrue);
+    sfSprite_setPosition(sprite.sprite, sprite.pos);
+    return sprite;
+}
