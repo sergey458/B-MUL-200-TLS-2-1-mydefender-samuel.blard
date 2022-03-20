@@ -27,6 +27,10 @@ menu_t menu_event(sfRenderWindow *window, sfEvent event, menu_t me)
         if (event.type == sfEvtMouseButtonPressed) {
             menu.exit = 1;
         }
+    if (is_htp(window, menu) == 1)
+        if (event.type == sfEvtMouseButtonPressed) {
+            menu.htp_status = 1;
+        }
     return menu;
 }
 
@@ -84,4 +88,15 @@ game_t pause_event(sfRenderWindow *window, sfEvent event, game_t ga, pause_t pau
             game.exit = 2;
         }
     return game;
+}
+
+menu_t htp_event(sfRenderWindow *win, sfEvent event, menu_t menu, htp_t htp)
+{
+    if (event.type == sfEvtClosed) {
+        menu.exit = 2;
+    }
+    if (is_end(win, htp) == 1)
+        if (event.type == sfEvtMouseButtonPressed)
+            menu.htp_status = 0;
+    return menu;
 }

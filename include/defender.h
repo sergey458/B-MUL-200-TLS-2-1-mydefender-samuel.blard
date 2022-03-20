@@ -43,15 +43,23 @@ typedef struct music {
     sfMusic *music;
 } music_t;
 
+typedef struct htp {
+    entity_t htp;
+    button_t htp_leave;
+} htp_t;
+
 typedef struct menu {
     button_t start_button;
     button_t start_button_r;
     button_t htp_button;
+    button_t htp_button_r;
     button_t exit_button;
     button_t exit_button_r;
     sound_t sound;
     music_t music;
     entity_t bg;
+    htp_t htp;
+    int htp_status;
     int is_destroyed;
     int status;
     int exit;
@@ -182,4 +190,9 @@ void tower2(sfRenderWindow *win, sfVector2i mouse, game_t game);
 void tower3(sfRenderWindow *win, sfVector2i mouse, game_t game);
 void tower4(sfRenderWindow *win, sfVector2i mouse, game_t game);
 void tower5(sfRenderWindow *win, sfVector2i mouse, game_t game);
+menu_t how_to_play(sfRenderWindow *win, menu_t menu);
 game_t place_tower(int tower, int emplacement, game_t game);
+void will_it_htp(sfRenderWindow *win, menu_t menu);
+int is_htp(sfRenderWindow *win, menu_t menu);
+menu_t htp_event(sfRenderWindow *win, sfEvent event, menu_t me, htp_t htp);
+int is_end(sfRenderWindow *win, htp_t htp);

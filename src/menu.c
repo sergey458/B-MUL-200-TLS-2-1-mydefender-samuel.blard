@@ -32,6 +32,8 @@ menu_t gen_menu(sfRenderWindow *win, menu_t me)
     menu.start_button_r = startbtn("./objects/img/menu/start_r.png");
     menu.exit_button = exitbtn("./objects/img/menu/exit.png");
     menu.exit_button_r = exitbtn("./objects/img/menu/exit_r.png");
+    menu.htp_button = btn_gen("objects/img/htp/htp.png", (sfVector2f){1450, 800});
+    menu.htp_button_r = btn_gen("objects/img/htp/htp_r.png", menu.htp_button.pos);
     return menu;
 }
 
@@ -52,6 +54,8 @@ menu_t mainmenu(sfRenderWindow *win, menu_t me)
         sfRenderWindow_drawSprite(win, menu.bg.sprite, NULL);
         will_it_exit(win, menu);
         will_it_start(win, menu);
+        will_it_htp(win, menu);
+        menu = how_to_play(win, menu);
         sfRenderWindow_display(win);
     }
     return menu;
